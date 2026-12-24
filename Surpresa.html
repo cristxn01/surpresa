@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Um Natal para Japinha</title>
+<meta name="claude:search" content="Surpresa de Natal interativa para Japinha, em verde-esmeralda e dourado. Tem árvore de luzes, presentes que abrem, cartões, uma carta assinada por Cristiano(LP) e uma seção inspirada em jogos FPS.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04241c;--bg2:#0a3b2c;--ouro:#e4c478;--neve:#f6f1e4;--rubi:#a92f3f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(90% 40% at 50% 8%,#125540,transparent),var(--bg);color:var(--neve);font:1rem/1.7 Mulish,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+section{max-width:60rem;margin:auto;padding:5rem 1.25rem;text-align:center}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.1;color:var(--ouro)}
+h1{font-size:clamp(4.2rem,21vw,10rem);text-shadow:0 0 45px #e4c47866}
+h2{font-size:clamp(2.2rem,7vw,3.4rem);margin-bottom:.6rem}
+.lead{font:italic 500 clamp(1.3rem,4.5vw,1.8rem)/1.4 'Cormorant Garamond',Georgia,serif;max-width:32rem;margin:.5rem auto 1.5rem}
+button,.btn{font:700 1rem Mulish,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.btn{display:inline-block;padding:.8rem 1.6rem;border-radius:2rem;border:1px solid var(--ouro);background:var(--ouro);color:var(--bg);text-decoration:none;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 26px #e4c47855}
+.in{animation:in 1.3s both}.in:nth-child(2){animation-delay:.4s}.in:nth-child(3){animation-delay:.8s}.in:nth-child(4){animation-delay:1.2s}.in:nth-child(5){animation-delay:1.6s}
+@keyframes in{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
+#arvore{display:block;width:min(21rem,85%);margin:1.5rem auto .5rem;background:none;border:0;color:inherit}
+#arvore svg{width:100%;overflow:visible}
+#arvore circle{fill:var(--c);filter:drop-shadow(0 0 4px var(--c));animation:pisca 2.4s infinite alternate}
+@keyframes pisca{to{opacity:.35}}
+.grade{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:2rem}
+.gift{background:linear-gradient(#0f4a37,#072d22);border:1px solid #e4c47844;border-radius:1rem;padding:1.5rem 1rem;color:var(--neve);box-shadow:0 18px 40px #0007;min-height:17rem}
+.caixa{position:relative;display:block;width:7rem;height:6rem;margin:2rem auto 1.5rem}
+.caixa i,.caixa b{position:absolute;display:block;transition:.8s cubic-bezier(.3,1.5,.5,1)}
+.caixa i{inset:1.4rem .4rem 0;background:linear-gradient(90deg,transparent 42%,var(--ouro) 42% 58%,transparent 58%),var(--cor);border-radius:.3rem}
+.caixa b{inset:.4rem 0 auto;height:1.4rem;background:linear-gradient(90deg,transparent 42%,var(--ouro) 42% 58%,transparent 58%),var(--cor);filter:brightness(1.2);border-radius:.3rem}
+.caixa b::before{content:"🎀";position:absolute;left:50%;top:-1.7rem;transform:translateX(-50%);font-size:1.8rem}
+.gift.open .g1 b{transform:translateY(-2.5rem) rotate(-18deg)}
+.gift.open .g2 b{transform:translateX(5rem) rotate(75deg);opacity:0}
+.gift.open .g3{animation:pula .9s}.gift.open .g3 b{transform:translateY(-3rem) rotateY(360deg)}
+@keyframes pula{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg) scale(1.1)}}
+.msg{display:block;font:500 1.3rem/1.4 'Cormorant Garamond',Georgia,serif;font-weight:500}
+.gift.open .msg{animation:in .9s .3s both}
+.flip{background:none;border:0;color:inherit;perspective:900px;height:11rem}
+.flip span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.flip em{position:absolute;inset:0;display:grid;place-content:center;padding:1rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--ouro);border-radius:.8rem;background:var(--bg2);font:500 1.4rem/1.35 'Cormorant Garamond',Georgia,serif}
+.flip em+em{transform:rotateY(180deg);background:var(--neve);color:var(--bg)}
+.flip[aria-pressed=true] span{transform:rotateY(180deg)}
+.env{position:relative;width:min(22rem,100%);height:13rem;margin:2rem auto;background:var(--rubi);border:0;border-radius:.6rem;box-shadow:0 20px 45px #0008;color:var(--neve);display:block;overflow:hidden}
+.env::before{content:"";position:absolute;inset:0;background:#c14151;clip-path:polygon(0 0,100% 0,50% 62%)}
+.env span{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:4.2rem;height:4.2rem;border-radius:50%;background:var(--ouro);color:var(--bg);display:grid;place-content:center;font-size:1.8rem}
+.env small{position:absolute;bottom:.6rem;left:0;right:0;font-size:.9rem}
+#carta{display:none;text-align:left;max-width:36rem;margin:2rem auto;padding:clamp(1.5rem,6vw,3rem);background:var(--neve);color:#173b2f;border-radius:.6rem;font:500 1.3rem/1.65 'Cormorant Garamond',Georgia,serif;box-shadow:0 0 60px #e4c47844}
+#carta p{margin-bottom:1rem}#carta.open{display:block;animation:abre 1.2s both}
+@keyframes abre{from{opacity:0;transform:perspective(900px) rotateX(-70deg);transform-origin:top}}
+.hud{border:1px solid #e4c47866;clip-path:polygon(1.2rem 0,100% 0,100% calc(100% - 1.2rem),calc(100% - 1.2rem) 100%,0 100%,0 1.2rem);background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 5px),#06201c;padding:1.5rem;margin-top:1.5rem}
+.placar{font-weight:700;font-size:1.1rem}.barra{height:.5rem;background:#ffffff1c;margin:.8rem 0 1.2rem}.barra i{display:block;height:100%;width:0;background:var(--ouro);transition:.6s}
+.hud button{display:block;width:100%;margin-top:.6rem;padding:.9rem;background:none;border:1px solid #ffffff33;color:var(--neve);text-align:left}
+.hud button[disabled]{border-color:var(--ouro);color:var(--ouro);cursor:default}
+.js .rev{opacity:0;transform:scale(.96);transition:1s}.js .rev.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<section>
+<p class="lead in">Feliz Natal! Que bom que você chegou.</p>
+<h1 class="in">Japinha</h1>
+<p class="lead in">Uma pequena surpresa de Natal, feita especialmente para você.</p>
+<button id="arvore" class="in" aria-label="Árvore de Natal: toque para mudar as luzes"><svg viewBox="0 0 200 250">
+<rect x="88" y="205" width="24" height="30" fill="#5b3a22"/>
+<path d="M100 25L145 95H125L165 155H140L185 215H15L60 155H35L75 95H55Z" fill="#0f6245" stroke="#e4c47877"/>
+<g id="luzes"></g><text x="100" y="35" text-anchor="middle" font-size="38" fill="#ffd978">★</text></svg></button>
+<p id="dica" aria-live="polite">Toque na árvore para mudar as luzes.</p>
+<p class="in"><a class="btn" href="#presentes">Ver meus presentes</a></p>
+</section>
+
+<section id="presentes" class="rev">
+<h2>Três presentes para você</h2><p>Toque em cada um para abrir.</p>
+<div class="grade">
+<button class="gift" data-m="Que a alegria apareça até nos dias mais simples do seu ano."><span class="caixa g1" style="--cor:#a92f3f"><i></i><b></b></span><span class="msg" aria-live="polite">Presente da alegria</span></button>
+<button class="gift" data-m="Que você tenha coragem para ir atrás do que quer, e motivos de sobra para comemorar."><span class="caixa g2" style="--cor:#1c7a5a"><i></i><b></b></span><span class="msg" aria-live="polite">Presente das conquistas</span></button>
+<button class="gift" data-m="Que não faltem paz, saúde e boas companhias. Você merece se sentir bem."><span class="caixa g3" style="--cor:#4a3a8c"><i></i><b></b></span><span class="msg" aria-live="polite">Presente da paz</span></button>
+</div>
+</section>
+
+<section class="rev">
+<h2>Para guardar com você</h2><p>Vire os cartões.</p>
+<div class="grade" id="cartoes"></div>
+</section>
+
+<section class="rev">
+<h2>Chegou uma carta</h2>
+<button class="env" id="env" aria-expanded="false" aria-controls="carta"><span aria-hidden="true">✦</span><small>Toque para abrir</small></button>
+<article id="carta">
+<p><strong>Japinha,</strong></p>
+<p>Neste Natal, quis preparar algo para desejar que o seu dia seja cheio de felicidade, com momentos especiais que deem vontade de guardar.</p>
+<p>Que venham conquistas, realizações e experiências boas. Que os seus planos encontrem caminho, no seu tempo, e que você possa comemorar cada passo.</p>
+<p>E que o próximo ano chegue repleto de coisas boas: surpresas felizes, leveza e muitos motivos para sorrir.</p>
+<p style="text-align:right"><em>Com carinho, Cristiano(LP).</em></p>
+</article>
+</section>
+
+<section class="rev">
+<h2>Lobby de Natal</h2><p>Um cantinho para quem curte Standoff 2. Resgate as três missões do próximo ano.</p>
+<div class="hud">
+<p class="placar" id="placar" aria-live="polite">Missões: 0 de 3</p><div class="barra"><i id="barra"></i></div>
+<button data-t="Vitória: que venham muitas partidas boas e viradas incríveis.">◎ Resgatar missão: novas vitórias</button>
+<button data-t="Conquista: cada objetivo alcançado, dentro e fora do jogo.">◎ Resgatar missão: subir de nível na vida</button>
+<button data-t="Squad: boa companhia e muita risada em cada rodada.">◎ Resgatar missão: bons momentos</button>
+</div>
+</section>
+
+<section class="rev">
+<h2 style="font-size:clamp(3rem,12vw,6rem)">Feliz Natal, Japinha!</h2>
+<p class="lead">Feito especialmente para você, com carinho.</p>
+<p class="lead"><strong>Cristiano(LP)</strong><br>25 de dezembro.</p>
+<button class="btn" id="festa">Acender a noite de Natal</button>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('#c'),x=cv.getContext('2d');let W,H,faiscas=[],neve=[];
+function medir(){W=cv.width=innerWidth;H=cv.height=innerHeight;neve=Array.from({length:Math.min(130,W/8)},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,o:i%6==0}))}
+medir();addEventListener('resize',medir);
+function ponto(px,py,r,cor,a){x.globalAlpha=a;x.fillStyle=cor;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+function quadro(t){x.clearRect(0,0,W,H);
+if(!calmo)for(const f of neve){f.y+=(f.o?-.2:f.r*.35);f.x+=Math.sin(t/1500+f.r*9)*.25;if(f.y>H)f.y=0;if(f.y<0)f.y=H;ponto(f.x,f.y,f.r,f.o?'#e4c478':'#fff',.55)}
+faiscas=faiscas.filter(f=>f.v>0);for(const f of faiscas){f.x+=f.dx;f.y+=f.dy;f.dy+=.06;f.v-=.015;ponto(f.x,f.y,2.5,f.c,Math.max(f.v,0))}
+requestAnimationFrame(quadro)}
+requestAnimationFrame(quadro);
+function brilho(el,n=45){if(calmo)return;const r=el.getBoundingClientRect();for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*4+1;faiscas.push({x:r.left+r.width/2,y:r.top+r.height/2,dx:Math.cos(a)*s,dy:Math.sin(a)*s-2,v:1,c:['#e4c478','#fff','#ff7b86'][i%3]})}}
+const temas=[['Luzes douradas',['#ffd978','#fff3c4']],['Luzes de festa',['#ff6b78','#6fd3ff','#ffd978','#8ef0a0']],['Luzes de neve',['#fff','#bfe6ff']]];let tema=0;
+[[100,2,65,88],[100,3,108,148],[100,5,168,208]].forEach(([c,n,y0,y1])=>{for(let l=0;l<2;l++){const y=l?y1:y0,larg=(y-25)*.34,q=n+l;for(let i=0;i<q;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','circle');e.setAttribute('cx',c-larg+2*larg*(i+.5)/q);e.setAttribute('cy',y+(i%2)*6);e.setAttribute('r',4);e.style.animationDelay=Math.random()*2+'s';$('#luzes').append(e)}}});
+function pintar(){$$('#luzes circle').forEach((e,i)=>e.style.setProperty('--c',temas[tema][1][i%temas[tema][1].length]))}pintar();
+$('#arvore').onclick=e=>{tema=(tema+1)%3;pintar();$('#dica').textContent=temas[tema][0]+' acesas ✨';brilho(e.currentTarget)};
+$$('.gift').forEach(g=>g.onclick=()=>{const abre=!g.classList.contains('open'),m=g.querySelector('.msg');g.dataset.n??=m.textContent;g.classList.toggle('open',abre);m.textContent=abre?g.dataset.m:g.dataset.n;if(abre)brilho(g.querySelector('.caixa'))});
+[['Seu sorriso','Que 2027 te dê muitos motivos para ele aparecer.'],['Seus sonhos','Grandes ou pequenos, todos merecem uma chance.'],['Seu ano novo','Que seja leve, bonito e cheio de boas notícias.']].forEach(([f,v])=>{const b=document.createElement('button');b.className='flip';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',f);b.innerHTML=`<span><em>✦<br>${f}</em><em>${v}</em></span>`;b.onclick=()=>{const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?v:f);brilho(b,14)};$('#cartoes').append(b)});
+$('#env').onclick=e=>{const c=$('#carta'),on=c.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',on);e.currentTarget.querySelector('small').textContent=on?'Toque para fechar':'Toque para abrir';if(on){brilho(e.currentTarget,70);c.scrollIntoView({block:'nearest'})}};
+let feitas=0;$$('.hud button').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='✔ '+b.dataset.t;feitas++;$('#barra').style.width=feitas/3*100+'%';$('#placar').textContent=feitas<3?`Missões: ${feitas} de 3`:'Missões completas. Que o próximo ano seja MVP!';brilho(b)});
+$('#festa').onclick=e=>{const b=e.currentTarget;brilho(b,120);let n=0;const i=setInterval(()=>{brilho(b,60);if(++n>3)clearInterval(i)},350);b.textContent='Feliz Natal! ✨'};
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.08});$$('.rev').forEach(s=>o.observe(s))}
+</script>
+</body>
+</html>
